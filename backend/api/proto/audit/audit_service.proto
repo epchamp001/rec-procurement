@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package rek.procurement.v1;
+
+import "common/common.proto";
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/audit;auditpb";
+
+service AuditService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "Audit"
+    description: "Журнал аудита (admin)"
+  };
+
+  rpc ListAudit(ListAuditRequest) returns (ListAuditResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/audit"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Список записей аудита"
+      operation_id: "Audit_List"
+    };
+  }
+}
+
+message ListAuditRequest {
+  optional int64 actor_user_id = 1;
+  string action = 2;
+  string entity_type = 3;
+  string date_from = 4;
+  string date_to = 5;
+  int32 limit = 6;
+  int32 offset = 7;
+}
+
+message ListAuditResponse {
+  repeated rek.procurement.v1.AuditEntry items = 1;
+  int64 total = 2;
+}

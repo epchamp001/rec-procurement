@@ -1,0 +1,32 @@
+syntax = "proto3";
+
+package procurement;
+
+import "google/protobuf/empty.proto";
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/procurement;procurementpb";
+
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+service ProcurementService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "Procurement"
+    description: "Закупки"
+  };
+
+  rpc Ping(google.protobuf.Empty) returns (PingResponse) {
+    option (google.api.http) = {
+      get: "/v1/procurement/ping"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      tags: "Procurement"
+      summary: "Проверка доступности сервиса"
+      operation_id: "Procurement_Ping"
+    };
+  }
+}
+
+message PingResponse {
+  string status = 1;
+}

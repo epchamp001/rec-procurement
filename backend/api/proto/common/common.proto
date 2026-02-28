@@ -1,0 +1,50 @@
+syntax = "proto3";
+
+package rek.procurement.v1;
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/common;commonpb";
+
+enum Role {
+  ROLE_UNSPECIFIED = 0;
+  ROLE_ADMIN = 1;
+  ROLE_PURCHASER = 2;
+  ROLE_SUPPLIER = 3;
+  ROLE_VIEWER = 4;
+}
+
+message User {
+  int64 id = 1;
+  string login = 2;
+  Role role = 3;
+  bool is_blocked = 4;
+}
+
+enum CatalogType {
+  CATALOG_TYPE_UNSPECIFIED = 0;
+  CATALOG_TYPE_CATEGORY = 1;
+  CATALOG_TYPE_UNIT = 2;
+  CATALOG_TYPE_CURRENCY = 3;
+}
+
+message CatalogItem {
+  int64 id = 1;
+  CatalogType type = 2;
+  string code = 3;
+  string name = 4;
+  bool is_active = 5;
+}
+
+message AuditEntry {
+  int64 id = 1;
+  optional int64 actor_user_id = 2;
+  string action = 3;
+  string entity_type = 4;
+  string entity_id = 5;
+  string meta_json = 6;
+  string created_at = 7;
+}
+
+message Pagination {
+  int32 limit = 1;
+  int32 offset = 2;
+}

@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package rek.procurement.v1;
+
+import "common/common.proto";
+import "google/api/annotations.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/auth;authpb";
+
+service AuthService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "Auth"
+    description: "Аутентификация"
+  };
+
+  rpc Login(LoginRequest) returns (LoginResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/auth/login"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Вход по логину и паролю"
+      operation_id: "Auth_Login"
+    };
+  }
+
+  rpc Me(MeRequest) returns (MeResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/auth/me"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Текущий пользователь"
+      operation_id: "Auth_Me"
+    };
+  }
+}
+
+message LoginRequest {
+  string login = 1;
+  string password = 2;
+}
+
+message LoginResponse {
+  string access_token = 1;
+  int64 expires_in = 2;
+}
+
+message MeRequest {}
+
+message MeResponse {
+  rek.procurement.v1.User user = 1;
+}

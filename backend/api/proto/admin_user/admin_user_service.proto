@@ -1,0 +1,91 @@
+syntax = "proto3";
+
+package rek.procurement.v1;
+
+import "common/common.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/admin_user;admin_userpb";
+
+service AdminUserService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "Admin Users"
+    description: "Управление пользователями (только admin)"
+  };
+
+  rpc CreateUser(CreateUserRequest) returns (UserResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/users"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Создать пользователя"
+      operation_id: "Admin_CreateUser"
+    };
+  }
+
+  rpc ListUsers(ListUsersRequest) returns (ListUsersResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/admin/users"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Список пользователей"
+      operation_id: "Admin_ListUsers"
+    };
+  }
+
+  rpc SetUserBlocked(SetUserBlockedRequest) returns (UserResponse) {
+    option (google.api.http) = {
+      patch: "/api/v1/admin/users/{id}/block"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Заблокировать/разблокировать"
+      operation_id: "Admin_SetUserBlocked"
+    };
+  }
+
+  rpc DeleteUser(DeleteUserRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/admin/users/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Удалить пользователя"
+      operation_id: "Admin_DeleteUser"
+    };
+  }
+}
+
+message CreateUserRequest {
+  string login = 1;
+  string password = 2;
+  rek.procurement.v1.Role role = 3;
+}
+
+message UserResponse {
+  rek.procurement.v1.User user = 1;
+}
+
+message ListUsersRequest {
+  string search = 1;
+  rek.procurement.v1.Role role = 2;
+  optional bool is_blocked = 3;
+  int32 limit = 4;
+  int32 offset = 5;
+}
+
+message ListUsersResponse {
+  repeated rek.procurement.v1.User users = 1;
+  int64 total = 2;
+}
+
+message SetUserBlockedRequest {
+  int64 id = 1;
+  bool blocked = 2;
+}
+
+message DeleteUserRequest {
+  int64 id = 1;
+}

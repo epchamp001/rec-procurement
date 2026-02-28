@@ -1,0 +1,93 @@
+syntax = "proto3";
+
+package rek.procurement.v1;
+
+import "common/common.proto";
+import "google/api/annotations.proto";
+import "google/protobuf/empty.proto";
+import "protoc-gen-openapiv2/options/annotations.proto";
+
+option go_package = "gitlabmephi.dcbars.ru/Tia019/tpks/backend/internal/pb/rek_procurement/catalog;catalogpb";
+
+service CatalogService {
+  option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_tag) = {
+    name: "Catalog"
+    description: "Справочники: категории, единицы измерения, валюты"
+  };
+
+  rpc ListCatalog(ListCatalogRequest) returns (ListCatalogResponse) {
+    option (google.api.http) = {
+      get: "/api/v1/catalog/{type}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Список элементов справочника"
+      operation_id: "Catalog_List"
+    };
+  }
+
+  rpc AdminCreateCatalogItem(AdminCreateCatalogItemRequest) returns (CatalogItemResponse) {
+    option (google.api.http) = {
+      post: "/api/v1/admin/catalog/{type}"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Создать элемент (admin)"
+      operation_id: "Admin_Catalog_Create"
+    };
+  }
+
+  rpc AdminUpdateCatalogItem(AdminUpdateCatalogItemRequest) returns (CatalogItemResponse) {
+    option (google.api.http) = {
+      patch: "/api/v1/admin/catalog/{type}/{id}"
+      body: "*"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Обновить элемент (admin)"
+      operation_id: "Admin_Catalog_Update"
+    };
+  }
+
+  rpc AdminDeleteCatalogItem(AdminDeleteCatalogItemRequest) returns (google.protobuf.Empty) {
+    option (google.api.http) = {
+      delete: "/api/v1/admin/catalog/{type}/{id}"
+    };
+    option (grpc.gateway.protoc_gen_openapiv2.options.openapiv2_operation) = {
+      summary: "Удалить элемент (admin)"
+      operation_id: "Admin_Catalog_Delete"
+    };
+  }
+}
+
+message ListCatalogRequest {
+  rek.procurement.v1.CatalogType type = 1;
+  bool only_active = 2;
+  int32 limit = 3;
+  int32 offset = 4;
+}
+
+message ListCatalogResponse {
+  repeated rek.procurement.v1.CatalogItem items = 1;
+}
+
+message AdminCreateCatalogItemRequest {
+  rek.procurement.v1.CatalogType type = 1;
+  string code = 2;
+  string name = 3;
+}
+
+message AdminUpdateCatalogItemRequest {
+  rek.procurement.v1.CatalogType type = 1;
+  int64 id = 2;
+  optional string code = 3;
+  optional string name = 4;
+  optional bool is_active = 5;
+}
+
+message AdminDeleteCatalogItemRequest {
+  rek.procurement.v1.CatalogType type = 1;
+  int64 id = 2;
+}
+
+message CatalogItemResponse {
+  rek.procurement.v1.CatalogItem item = 1;
+}

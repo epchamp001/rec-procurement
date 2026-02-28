@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: bitnami/postgresql:latest
+    container_name: rek-procurement-postgres
+    env_file:
+      - .env
+    environment:
+      POSTGRESQL_USERNAME: ${PG_USER}
+      POSTGRESQL_PASSWORD: ${PG_PASSWORD}
+      POSTGRESQL_DATABASE: ${PG_DATABASE}
+    ports:
+      - "${PG_PORT}:5432"
+    volumes:
+      - postgres-data:/bitnami/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DATABASE}"]
+      interval: 5s
+      retries: 5
+    networks:
+      - rek-network
+
+volumes:
+  postgres-data:
+
+networks:
+  rek-network:
+    driver: bridge

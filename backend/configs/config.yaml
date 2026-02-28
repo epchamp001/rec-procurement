@@ -1,0 +1,51 @@
+logging:
+  mode: "dev"
+  level: "debug"
+  encoding: "console"
+  sampling: null
+  initialFields: {}
+  disableCaller: true
+  disableStacktrace: true
+  outputPaths:
+    - "stdout"
+  errorOutputPaths:
+    - "stderr"
+  timestampKey: "ts"
+  capitalizeLevel: true
+
+grpc_server:
+  enable: true
+  endpoint: "0.0.0.0"
+  port: 8081
+  shutdown_timeout: 30
+
+gateway:
+  port: 8080
+  endpoint: "0.0.0.0"
+
+storage:
+  postgres:
+    master:
+      host: "localhost"
+      port: 5432
+    database: "rek_procurement"
+    username: "rek"
+    password: "rek"
+    ssl_mode: "disable"
+    connection_attempts: 3
+    pool:
+      max_connections: 20
+      min_connections: 2
+      max_lifetime: 3600
+      max_idle_time: 300
+      health_check_period: 30
+
+auth:
+  bcrypt_cost: 10
+  password_pepper: ""
+  jwt:
+    access_secret: "change-me-in-production"
+    access_exp_sec: 900
+  lockout:
+    max_attempts: 5
+    lock_duration_min: 15
